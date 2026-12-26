@@ -47,9 +47,22 @@ SELF_PROTECTED_PATHS: tuple[str, ...] = (
     "pyproject.toml",
 )
 # Other instruction files agents may read; scanned for hidden characters if present.
-EXTRA_SCANNED = (Path("AGENTS.md"), Path("GEMINI.md"), Path(".windsurfrules"), Path(".clinerules"))
-# Directories of instruction files (any depth), scanned for hidden characters.
-EXTRA_SCANNED_GLOBS = (".agent/rules/**/*.md", ".cursor/rules/**/*.mdc", ".github/instructions/**/*.md")
+EXTRA_SCANNED = (
+    Path("AGENTS.md"),
+    Path("GEMINI.md"),
+    Path(".windsurfrules"),
+    Path(".clinerules"),
+    Path(".agents/hooks.json"),
+    Path(".agent/hooks.json"),
+)
+# Directories of instruction/skill files (any depth), scanned for hidden characters.
+EXTRA_SCANNED_GLOBS = (
+    ".agent/rules/**/*.md",
+    ".agent/skills/**/*.md",
+    ".agents/skills/**/*.md",
+    ".cursor/rules/**/*.mdc",
+    ".github/instructions/**/*.md",
+)
 
 # Changing either header changes every generated file, and CI judges a pull request with the BASE commit's copy of
 # this script, which still renders the old header. Such a change cannot pass in one pull request: make the check

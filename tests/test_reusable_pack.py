@@ -238,6 +238,10 @@ class TestPreCommitHooksManifest(unittest.TestCase):
         for path in (
             ".agent/rules/owasp-secure-ai-coding.md",
             ".agent/rules/team/extra.md",
+            ".agent/skills/example/SKILL.md",
+            ".agents/skills/example/SKILL.md",
+            ".agents/hooks.json",
+            ".agent/hooks.json",
             ".cursor/rules/security.mdc",
             ".github/instructions/python.instructions.md",
             ".github/copilot-instructions.md",
